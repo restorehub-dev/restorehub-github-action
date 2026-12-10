@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - id: backup
-        uses: "{{GH_ORG}}/restorehub-github-action@v1"
+        uses: restorehub-dev/restorehub-github-action@v1
         with:
           api-key: ${{ secrets.RESTOREHUB_API_KEY }}   # scope: backups:write
           command: backup-create

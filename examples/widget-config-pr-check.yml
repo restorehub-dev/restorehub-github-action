@@ -11,7 +11,7 @@ jobs:
       - id: cfg
         run: echo "json=$(jq -c . widget.json)" >> "$GITHUB_OUTPUT"
       - id: preview
-        uses: "{{GH_ORG}}/restorehub-github-action@v1"
+        uses: restorehub-dev/restorehub-github-action@v1
         with:
           api-key: ${{ secrets.RESTOREHUB_API_KEY }}   # scope: widget:write
           command: widget-dry-run

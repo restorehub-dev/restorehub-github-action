@@ -1,6 +1,6 @@
 # Restore Hub GitHub Action
 
-[![ci](https://github.com/{{GH_ORG}}/restorehub-github-action/actions/workflows/ci.yml/badge.svg)](https://github.com/{{GH_ORG}}/restorehub-github-action/actions/workflows/ci.yml)
+[![ci](https://github.com/restorehub-dev/restorehub-github-action/actions/workflows/ci.yml/badge.svg)](https://github.com/restorehub-dev/restorehub-github-action/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Call the [Restore Hub](https://restorehub.net) API from a workflow: take backups, start member pulls,
@@ -8,7 +8,7 @@ preview widget config, or verify a signed Restore Hub webhook. No dependencies a
 (`dist/` is an ncc bundle, `node20`).
 
 ```yaml
-- uses: {{GH_ORG}}/restorehub-github-action@v1
+- uses: restorehub-dev/restorehub-github-action@v1
   with:
     api-key: ${{ secrets.RESTOREHUB_API_KEY }}
     command: backup-create

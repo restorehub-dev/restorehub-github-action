@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - id: v
-        uses: "{{GH_ORG}}/restorehub-github-action@v1"
+        uses: restorehub-dev/restorehub-github-action@v1
         with:
           mode: webhook-verify
           webhook-secret: ${{ secrets.RESTOREHUB_WEBHOOK_SECRET }}
