@@ -1,0 +1,23 @@
+{
+  "name": "restorehub-github-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Call the Restore Hub API or verify Restore Hub webhooks from GitHub Actions",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "ncc build src/index.js -o dist --license licenses.txt",
+    "test": "node --test test/",
+    "check-dist": "npm run build && git diff --exit-code dist"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@actions/core": "^3.0.1"
+  },
+  "devDependencies": {
+    "@vercel/ncc": "^0.45.0"
+  }
+}

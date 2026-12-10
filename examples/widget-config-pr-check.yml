@@ -1,0 +1,20 @@
+# Preview widget config changes on every PR that edits widget.json. Never saves.
+name: widget-dry-run
+on:
+  pull_request:
+    paths: [widget.json]
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: cfg
+        run: echo "json=$(jq -c . widget.json)" >> "$GITHUB_OUTPUT"
+      - id: preview
+        uses: "{{GH_ORG}}/restorehub-github-action@v1"
+        with:
+          api-key: ${{ secrets.RESTOREHUB_API_KEY }}   # scope: widget:write
+          command: widget-dry-run
+          server-id: ${{ vars.RESTOREHUB_SERVER_ID }}
+          widget-config: ${{ steps.cfg.outputs.json }}
+      - run: echo '${{ steps.preview.outputs.json }}' | jq .data.changes

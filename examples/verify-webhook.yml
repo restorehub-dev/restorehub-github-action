@@ -1,0 +1,18 @@
+# Relay a Restore Hub webhook into GitHub via repository_dispatch, then verify it here.
+# Your relay must forward the raw body and the X-RestoreHub-Signature header unchanged.
+name: restorehub-event
+on:
+  repository_dispatch:
+    types: [restorehub]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - id: v
+        uses: "{{GH_ORG}}/restorehub-github-action@v1"
+        with:
+          mode: webhook-verify
+          webhook-secret: ${{ secrets.RESTOREHUB_WEBHOOK_SECRET }}
+          webhook-payload: ${{ github.event.client_payload.rawBody }}
+          webhook-signature: ${{ github.event.client_payload.signature }}
+      - run: echo "verified event ${{ fromJSON(steps.v.outputs.json).type }}"

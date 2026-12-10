@@ -1,0 +1,54 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - name: dist/ is up to date
+        run: npm run check-dist
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start mock API
+        run: |
+          node test/mock-server.js &
+          sleep 1
+        env: { PORT: "4010" }
+      - id: list
+        uses: ./
+        with:
+          api-key: rh_ci_fake_key
+          base-url: http://127.0.0.1:4010/api/v1
+          path: /servers
+      - id: backup
+        uses: ./
+        with:
+          api-key: rh_ci_fake_key
+          base-url: http://127.0.0.1:4010/api/v1
+          command: backup-create
+          server-id: srv_ci
+      - id: sign
+        run: |
+          BODY='{"id":"evt_ci","type":"member.verified","data":{}}'
+          T=$(date +%s)
+          SIG=$(printf '%s' "$T.$BODY" | openssl dgst -sha256 -hmac whsec_ci -hex | sed 's/^.* //')
+          echo "body=$BODY" >> "$GITHUB_OUTPUT"
+          echo "sig=t=$T,v1=$SIG" >> "$GITHUB_OUTPUT"
+      - id: verify
+        uses: ./
+        with:
+          mode: webhook-verify
+          webhook-secret: whsec_ci
+          webhook-payload: ${{ steps.sign.outputs.body }}
+          webhook-signature: ${{ steps.sign.outputs.sig }}
+      - name: Check outputs
+        run: |
+          test "${{ steps.list.outputs.status }}" = "200"
+          test "${{ steps.backup.outputs.status }}" = "201"
+          test "${{ steps.verify.outputs.valid }}" = "true"

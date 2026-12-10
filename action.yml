@@ -1,0 +1,59 @@
+name: Restore Hub
+description: Call the Restore Hub API (backups, member pulls, widget config) or verify signed Restore Hub webhooks.
+author: Restore Hub
+branding: { icon: shield, color: purple }
+inputs:
+  mode:
+    description: "request (default) or webhook-verify"
+    default: request
+  api-key:
+    description: "Restore Hub API key (rh_...). Store it as a secret."
+  base-url:
+    description: API base URL
+    default: https://api.restorehub.net/api/v1
+  command:
+    description: "Preset: backup-create, members-pull or widget-dry-run. Overrides method/path."
+  method:
+    description: HTTP method for a raw request
+    default: GET
+  path:
+    description: "Path under /api/v1, e.g. /servers"
+  body:
+    description: JSON request body
+  server-id:
+    description: Restore Hub server id (for presets)
+  target-guild-id:
+    description: Discord guild id to pull members into (members-pull)
+  limit:
+    description: Max members to pull (members-pull)
+  name:
+    description: Backup name (backup-create)
+  widget-config:
+    description: Widget config JSON to preview (widget-dry-run). Falls back to body.
+  dry-run:
+    description: "true = log the request a write would make and skip it"
+    default: "false"
+  fail-on-error:
+    description: Fail the step on a non-2xx response
+    default: "true"
+  webhook-secret:
+    description: Webhook secret (webhook-verify)
+  webhook-signature:
+    description: Value of the X-RestoreHub-Signature header (webhook-verify)
+  webhook-payload:
+    description: Raw webhook body, exactly as received (webhook-verify)
+  webhook-payload-file:
+    description: File holding the raw webhook body (webhook-verify)
+  tolerance:
+    description: Max signature age in seconds
+    default: "300"
+outputs:
+  status:
+    description: HTTP status code
+  json:
+    description: Response body (or the verified webhook payload)
+  valid:
+    description: "true/false (webhook-verify)"
+runs:
+  using: node20
+  main: dist/index.js

@@ -1,0 +1,16 @@
+name: nightly-backup
+on:
+  schedule: [{ cron: "0 3 * * *" }]
+  workflow_dispatch:
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - id: backup
+        uses: "{{GH_ORG}}/restorehub-github-action@v1"
+        with:
+          api-key: ${{ secrets.RESTOREHUB_API_KEY }}   # scope: backups:read (POST /backups is gated by backups:read)
+          command: backup-create
+          server-id: ${{ vars.RESTOREHUB_SERVER_ID }}
+          name: nightly-${{ github.run_number }}
+      - run: echo '${{ steps.backup.outputs.json }}'
