@@ -31,7 +31,7 @@ with:
 
 | command | request | needs | key scope |
 |---|---|---|---|
-| `backup-create` | `POST /servers/{server-id}/backups` `{ name? }` | `server-id`, optional `name` | `backups:read` (as the spec says today) |
+| `backup-create` | `POST /servers/{server-id}/backups` `{ name? }` | `server-id`, optional `name` | `backups:write` |
 | `members-pull` | `POST /servers/{server-id}/pull` `{ targetGuildId, limit? }` | `server-id`, `target-guild-id`, optional `limit` | `members:pull` (destructive) |
 | `widget-dry-run` | `PUT /servers/{server-id}/widget?dryRun=1` | `server-id`, `widget-config` (JSON) | `widget:write` |
 
